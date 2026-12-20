@@ -9,12 +9,15 @@ ENTRY_TEXT = (
 )
 
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+def write_entry(text: str, output_dir: str | None = None) -> str:
+    """Write text to entry.txt in output_dir (or MAKEFUN_OUTPUT_DIR, or /output)."""
+    output_dir = output_dir or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY_TEXT)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return path
 
 
 if __name__ == "__main__":
-    main()
+    write_entry(ENTRY_TEXT)
